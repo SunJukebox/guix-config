@@ -7,7 +7,7 @@
   #:use-module (gnu home)
   #:use-module (gnu home services)
   #:use-module (gnu home services desktop)
-  ;; #:use-module (gnu home services dotfiles)
+  #:use-module (gnu home services dotfiles)
   #:use-module (gnu home services gnupg)
   #:use-module (gnu home services guix)
   #:use-module (gnu home services shells)
@@ -19,7 +19,7 @@
   #:use-module (nongnu packages productivity)
 
   ;; #:use-module (anon home services)
-  #:use-module (anon home services dotfiles)
+  ;; #:use-module (anon home services dotfiles)
   #:use-module (anon home services texlive)
   ;; #:use-module (anon home services emacs)
 
@@ -202,8 +202,8 @@
                     (home-dotfiles-configuration (directories (list (format #f
                                                                             "~a/src/my-channel/anon/files"
                                                                             (getenv
-                                                                             "HOME"))))))
-           ;; (excluded '(".*~" ".*\\.swp" "\\.git/.*" ".*/\\.git/.*" "\\.gitignore"))))
+                                                                             "HOME"))))
+												 (excluded '(".*~" ".*\\.swp" "\\.git/.*" ".*/\\.git/.*" "\\.gitignore"))))
 
            (service home-dbus-service-type)
 
