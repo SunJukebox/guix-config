@@ -56,8 +56,8 @@
                      password-utils
                      pdf
                      pulseaudio
-					 python
-					 python-xyz
+		     python
+		     python-xyz
                      qt
                      shells
                      shellutils
@@ -203,7 +203,17 @@
                                                                             "~a/src/my-channel/anon/files"
                                                                             (getenv
                                                                              "HOME"))))
-												 (excluded '(".*~" ".*\\.swp" "\\.git/.*" ".*/\\.git/.*" "\\.gitignore"))))
+						 (excluded '(".*~" ".*\\.swp" "\\.git/.*" ".*/\\.git/.*" "\\.gitignore"))))
+           
+          (service home-zsh-service-type
+                   (home-zsh-configuration
+                    (zprofile
+                     `(,(plain-file "zprofile-extras"
+                                    (string-append
+                                     ;; Load the Nix profile
+                                     "if [ -f /run/current-system/profile/etc/profile.d/nix.sh ]; then\n"
+                                     "  . /run/current-system/profile/etc/profile.d/nix.sh\n"
+                                     "fi\n"))))))
 
            (service home-dbus-service-type)
 
