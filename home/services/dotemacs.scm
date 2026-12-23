@@ -143,7 +143,7 @@
 (define (my-dotemacs _)
   `(("emacs/early-init.el" ,(file-append emacs-my-dotemacs "/early-init.el"))
     ("emacs/init.el" ,(file-append emacs-my-dotemacs "/init.el"))
-    ("emacs/modules" ,(file-append emacs-my-dotemacs "/modules"))
+    ("emacs/lisp" ,(file-append emacs-my-dotemacs "/lisp"))
     ("emacs/plugins" ,(file-append emacs-my-dotemacs "/plugins"))))
 
 (define my-emacs-service-type

@@ -99,7 +99,7 @@
          zsh-syntax-highlighting
 
          ;; dev tools
-	     stow
+	 stow
          node
 
          ;; media
